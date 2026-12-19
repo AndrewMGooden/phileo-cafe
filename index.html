@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phileo Café — Cookies &amp; Banana Bread, Baked With Love</title>
+  <meta name="description" content="Phileo Café bakes small-batch cookies and banana bread with love. Order online for pickup and pay when you collect." />
+  <meta name="theme-color" content="#2B2220" />
+  <meta property="og:title" content="Phileo Café — Baked With Love" />
+  <meta property="og:description" content="Small-batch cookies and banana bread. Order online, pay at pickup." />
+  <meta property="og:image" content="assets/phileo-badge-512.png" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <!-- ============ ANNOUNCEMENT ============ -->
+  <div class="announce">
+    <p><span data-bind="announcement">Baked fresh to order · Order by 6pm for next-day pickup · Pay at pickup</span></p>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container nav">
+      <a href="#top" class="brand" aria-label="Phileo Café home">
+        <img src="assets/phileo-badge-512.png" alt="" width="44" height="44" />
+        <span class="brand-text">
+          <span class="brand-name">Phileo</span>
+          <span class="brand-sub">Café &amp; Bakery</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#how">How to Order</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartOpen" aria-label="Open your order">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <span class="cart-label">Your Box</span>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy intro">
+          <p class="eyebrow"><span class="dot"></span> Small-batch café &amp; bakery</p>
+          <h1>Baked with love,<br /><em>shared</em> like family.</h1>
+          <p class="lede">Soft-centred cookies and golden banana bread, made by hand in small batches. Order online, choose your pickup time, and pay when you collect.</p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">Order for Pickup
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#story" class="btn btn-ghost">Our Story</a>
+          </div>
+          <ul class="hero-trust">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.6 12 21 12 21Z"/></svg> Made from scratch</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Ready next day</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg> Pay at pickup</li>
+          </ul>
+        </div>
+
+        <div class="hero-art intro intro-2" aria-hidden="true">
+          <div class="halo"></div>
+          <svg class="ring-text" viewBox="0 0 500 500">
+            <defs><path id="ringPath" d="M250,250 m-218,0 a218,218 0 1,1 436,0 a218,218 0 1,1 -436,0" /></defs>
+            <text><textPath href="#ringPath" textLength="1360" lengthAdjust="spacing">PHILEO ✦ BAKED WITH LOVE ✦ SHARED WITH FRIENDS ✦ PHILEO ✦ BAKED WITH LOVE ✦ SHARED WITH FRIENDS ✦</textPath></text>
+          </svg>
+          <img class="hero-badge" src="assets/phileo-badge.png" alt="" />
+          <div class="float f1" data-illus="cookie-choc"></div>
+          <div class="float f2" data-illus="loaf-classic"></div>
+          <div class="float f3" data-illus="cookie-brownbutter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Chocolate Chip</span><i>✦</i><span>Banana Bread</span><i>✦</i><span>Brown Butter Sea Salt</span><i>✦</i><span>Double Chocolate</span><i>✦</i><span>Baked Fresh</span><i>✦</i><span>Made With Love</span><i>✦</i>
+        <span>Chocolate Chip</span><i>✦</i><span>Banana Bread</span><i>✦</i><span>Brown Butter Sea Salt</span><i>✦</i><span>Double Chocolate</span><i>✦</i><span>Baked Fresh</span><i>✦</i><span>Made With Love</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="script">from our oven</p>
+          <h2>The Menu</h2>
+          <p class="section-sub">Everything is baked fresh for your order. Mix and match, then pick it up warm.</p>
+        </header>
+
+        <div class="tabs reveal" role="tablist" aria-label="Filter menu">
+          <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="cookies">Cookies</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="bread">Banana Bread</button>
+          <button class="tab" role="tab" aria-selected="false" data-filter="boxes">Gift Boxes</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section how" id="how">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="script">simple as that</p>
+          <h2>How Ordering Works</h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15"/><circle cx="19" cy="20" r="2"/><circle cx="28" cy="18" r="1.6"/><circle cx="27" cy="28" r="2.2"/><circle cx="18" cy="29" r="1.5"/></svg></div>
+            <h3>Fill your box</h3>
+            <p>Browse the menu and add your favourite cookies, loaves and gift boxes.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">02</span>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="11" width="30" height="28" rx="3"/><path d="M9 19h30M17 7v8M31 7v8"/><path d="M18 28l4 4 8-8"/></svg></div>
+            <h3>Choose a pickup time</h3>
+            <p>Pick the day and time that suits you. We'll bake it fresh, just for you.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">03</span>
+            <div class="step-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39s-13-8-15.5-16A8.5 8.5 0 0 1 24 15a8.5 8.5 0 0 1 15.5 8C37 31 24 39 24 39Z"/></svg></div>
+            <h3>Collect &amp; pay</h3>
+            <p>Come by the café, pay at pickup with card or cash, and enjoy.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story">
+      <div class="container story-grid">
+        <div class="story-art reveal" aria-hidden="true">
+          <img src="assets/phileo-lineart-cream.png" alt="" />
+        </div>
+        <div class="story-copy reveal">
+          <p class="script light">our name, our heart</p>
+          <h2>Phileo <span class="greek">(φιλέω)</span></h2>
+          <p class="definition"><em>verb, Greek</em> — to love as a friend; the warm, generous love shared between family and those we hold dear.</p>
+          <p>Phileo began with a simple idea: that something baked with care can say what words sometimes can't. Every cookie and every loaf is made by hand, in small batches, from recipes we've shared around our own table for years.</p>
+          <p>Whether you're treating yourself, surprising a friend, or bringing something sweet to someone who needs it — we hope you taste the love that goes into every bite.</p>
+          <p class="signature">With love, the Phileo family</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROMISE ============ -->
+    <section class="section promise">
+      <div class="container promise-grid">
+        <div class="promise-item reveal">
+          <h3>Real butter, real ingredients</h3>
+          <p>No shortcuts and no preservatives. Just good ingredients and patience.</p>
+        </div>
+        <div class="promise-item reveal">
+          <h3>Baked to order</h3>
+          <p>Your order goes in the oven for you, so it's at its very best when you collect it.</p>
+        </div>
+        <div class="promise-item reveal">
+          <h3>Made for sharing</h3>
+          <p>Gift boxes for birthdays, thank-yous, office treats, or just because.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section visit" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <p class="script">come say hello</p>
+          <h2>Visit the Café</h2>
+          <dl class="info">
+            <div>
+              <dt>Address</dt>
+              <dd data-bind="address">123 Main Street<br />Your Town, ST 00000</dd>
+            </div>
+            <div>
+              <dt>Contact</dt>
+              <dd><a data-bind-href="tel" href="tel:+10000000000" data-bind="phone">(000) 000-0000</a><br /><a data-bind-href="mailto" href="mailto:hello@phileocafe.com" data-bind="email">hello@phileocafe.com</a></dd>
+            </div>
+          </dl>
+          <table class="hours" aria-label="Opening hours">
+            <tbody id="hoursTable"></tbody>
+          </table>
+        </div>
+        <div class="visit-card reveal">
+          <img src="assets/phileo-lineart-espresso.png" alt="" class="visit-mark" />
+          <h3>Ready when you are</h3>
+          <p>Order online by <strong>6pm</strong> and your treats will be ready for pickup the next day.</p>
+          <a href="#menu" class="btn btn-primary">Start Your Order</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/phileo-lineart-blush.png" alt="Phileo logo" width="120" height="120" />
+        <p>Small-batch cookies &amp; banana bread,<br />baked with love.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#how">How to Order</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say Hello</h4>
+        <ul>
+          <li><a data-bind-href="mailto" href="mailto:hello@phileocafe.com" data-bind="email">hello@phileocafe.com</a></li>
+          <li><a data-bind-href="tel" href="tel:+10000000000" data-bind="phone">(000) 000-0000</a></li>
+          <li><a data-bind-href="instagram" href="#" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a data-bind-href="facebook" href="#" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-base">
+      <p>© <span id="year"></span> Phileo Café. All rights reserved.</p>
+      <p class="verse">“Above all, love each other deeply.” <span>— 1 Peter 4:8</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true" tabindex="-1">
+    <header class="drawer-head">
+      <div>
+        <p class="script">your</p>
+        <h2>Phileo Box</h2>
+      </div>
+      <button class="icon-btn" id="cartClose" aria-label="Close your order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer-body" id="cartItems"></div>
+    <footer class="drawer-foot" id="cartFoot">
+      <div class="row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <p class="note">Payment is taken at pickup. Card or cash welcome.</p>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Choose Pickup Time
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </footer>
+  </aside>
+
+  <!-- ============ CHECKOUT ============ -->
+  <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle" hidden>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" id="checkoutClose" aria-label="Close checkout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <!-- Form view -->
+      <div class="checkout-view" id="checkoutForm">
+        <div class="checkout-main">
+          <p class="script">almost there</p>
+          <h2 id="checkoutTitle">Pickup Details</h2>
+          <form id="orderForm" novalidate>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="field-row">
+                <label class="field">
+                  <span>Full name</span>
+                  <input name="name" autocomplete="name" required />
+                  <small class="err">Please enter your name.</small>
+                </label>
+                <label class="field">
+                  <span>Phone</span>
+                  <input name="phone" type="tel" autocomplete="tel" required />
+                  <small class="err">Please enter a phone number.</small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" required />
+                <small class="err">Please enter a valid email.</small>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Pickup</legend>
+              <div class="field-row">
+                <label class="field">
+                  <span>Date</span>
+                  <input name="date" type="date" required />
+                  <small class="err" id="dateErr">Please choose a pickup date.</small>
+                </label>
+                <label class="field">
+                  <span>Time</span>
+                  <select name="time" required></select>
+                  <small class="err">Please choose a time.</small>
+                </label>
+              </div>
+              <label class="field">
+                <span>Notes <em>(optional)</em></span>
+                <textarea name="notes" rows="3" placeholder="Allergies, gift message, special requests…"></textarea>
+              </label>
+            </fieldset>
+
+            <div class="pay-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
+              <p><strong>Pay at pickup.</strong> No payment is needed now. We accept card and cash at the café.</p>
+            </div>
+
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-block" id="placeOrder">Place Order</button>
+          </form>
+        </div>
+        <aside class="checkout-summary">
+          <h3>Order summary</h3>
+          <ul id="summaryItems"></ul>
+          <div class="row total"><span>Total due at pickup</span><strong id="summaryTotal">$0.00</strong></div>
+        </aside>
+      </div>
+
+      <!-- Confirmation view -->
+      <div class="confirm-view" id="confirmView" hidden>
+        <img src="assets/phileo-badge-512.png" alt="" class="confirm-badge" />
+        <p class="script">thank you</p>
+        <h2>Your order is in!</h2>
+        <p class="confirm-num">Order <strong id="confirmNum"></strong></p>
+        <p id="confirmText"></p>
+        <div class="confirm-box" id="confirmDetails"></div>
+        <button class="btn btn-ghost" id="confirmDone">Back to the Café</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
