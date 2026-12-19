@@ -31,7 +31,7 @@ const CONFIG = {
   //  • formspreeUrl: the form link from https://formspree.io
   //    (looks like "https://formspree.io/f/abcdwxyz").
   // While both are empty, "Place Order" sends the order through WhatsApp.
-  web3formsKey: "",
+  web3formsKey: "bee93057-9ba3-4b9d-b914-642eac8f9554",   // "Phileo Website Orders" form
   formspreeUrl: "",
 };
 const EMAIL_ORDERS = !!(CONFIG.web3formsKey || CONFIG.formspreeUrl);
