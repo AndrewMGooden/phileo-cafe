@@ -9,27 +9,11 @@ const CONFIG = {
   // Business details (shown across the site)
   phone: "(000) 000-0000",
   email: "hello@phileocafe.com",
-  address: "123 Main Street<br>Your Town, ST 00000",
   instagram: "#",
   facebook: "#",
-  announcement: "Baked fresh to order · Order by 6pm for next-day pickup · Pay at pickup",
+  deliveryArea: "Your Town and surrounding areas",
+  announcement: "Baked fresh to order · Delivered to your door · Pay on delivery",
   currency: "USD",
-
-  // Opening hours. 0 = Sunday … 6 = Saturday. null = closed.
-  hours: {
-    1: null,                 // Monday
-    2: ["08:00", "17:00"],   // Tuesday
-    3: ["08:00", "17:00"],
-    4: ["08:00", "17:00"],
-    5: ["08:00", "18:00"],
-    6: ["09:00", "15:00"],   // Saturday
-    0: null,                 // Sunday
-  },
-  pickupSlotMinutes: 30,
-  // How far ahead orders must be placed. Orders placed before the cut-off
-  // can be picked up the next open day; after it, the day after that.
-  orderCutoffHour: 18,
-  maxDaysAhead: 30,
 
   // WHERE ORDERS GO -------------------------------------------------------
   // Create a free form at https://formspree.io (or similar), then paste
@@ -224,7 +208,6 @@ const byId = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ICON_PLUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>`;
 const ICON_MINUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>`;
-const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 /* =========================================================
    Business info binding
@@ -242,16 +225,6 @@ function bindInfo() {
   });
   $("#year").textContent = new Date().getFullYear();
 
-  const fmt = (t) => {
-    const [h, m] = t.split(":").map(Number);
-    const ampm = h >= 12 ? "pm" : "am";
-    return `${((h + 11) % 12) + 1}${m ? ":" + String(m).padStart(2, "0") : ""}${ampm}`;
-  };
-  const today = new Date().getDay();
-  $("#hoursTable").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((d) => {
-    const h = CONFIG.hours[d];
-    return `<tr class="${d === today ? "today" : ""}"><td>${DAY_NAMES[d]}</td><td>${h ? `${fmt(h[0])} – ${fmt(h[1])}` : "Closed"}</td></tr>`;
-  }).join("");
 
   $$("[data-illus]").forEach((el) => (el.innerHTML = illus(el.dataset.illus)));
 }
@@ -380,7 +353,7 @@ function openCheckout() {
   if (!cartCount()) return;
   closeDrawer();
   $("#checkoutForm").hidden = false; $("#confirmView").hidden = true;
-  renderSummary(); setupPickup();
+  renderSummary();
   modal.hidden = false; document.body.classList.add("locked");
   requestAnimationFrame(() => modal.classList.add("show"));
   setTimeout(() => $("#orderForm [name=name]").focus(), 120);
@@ -400,37 +373,6 @@ function renderSummary() {
 }
 
 const pad = (n) => String(n).padStart(2, "0");
-const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
-
-function earliestPickup() {
-  const now = new Date();
-  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (now.getHours() >= CONFIG.orderCutoffHour ? 2 : 1));
-  for (let i = 0; i < 14 && !CONFIG.hours[d.getDay()]; i++) d.setDate(d.getDate() + 1);
-  return d;
-}
-function setupPickup() {
-  const date = $("#orderForm [name=date]");
-  const min = earliestPickup(), max = new Date(); max.setDate(max.getDate() + CONFIG.maxDaysAhead);
-  date.min = isoDate(min); date.max = isoDate(max);
-  if (!date.value || date.value < date.min) date.value = date.min;
-  fillTimes();
-}
-function fillTimes() {
-  const date = $("#orderForm [name=date]").value, sel = $("#orderForm [name=time]");
-  const prev = sel.value;
-  const h = date ? CONFIG.hours[parseISO(date).getDay()] : null;
-  if (!h) { sel.innerHTML = `<option value="">Closed this day</option>`; return; }
-  const [sh, sm] = h[0].split(":").map(Number), [eh, em] = h[1].split(":").map(Number);
-  const opts = [];
-  for (let t = sh * 60 + sm; t <= eh * 60 + em - CONFIG.pickupSlotMinutes; t += CONFIG.pickupSlotMinutes) {
-    const hh = Math.floor(t / 60), mm = t % 60;
-    const label = `${((hh + 11) % 12) + 1}:${pad(mm)} ${hh >= 12 ? "PM" : "AM"}`;
-    opts.push(`<option value="${label}">${label}</option>`);
-  }
-  sel.innerHTML = `<option value="">Select a time</option>` + opts.join("");
-  if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
-}
 
 function validate(form) {
   let ok = true;
@@ -444,13 +386,9 @@ function validate(form) {
   check("name", (v) => v.length >= 2);
   check("phone", (v) => v.replace(/\D/g, "").length >= 7);
   check("email", (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
-  const dateVal = form.elements.date.value;
-  let dateMsg = "Please choose a pickup date.";
-  if (dateVal && dateVal < form.elements.date.min) dateMsg = `The earliest pickup is ${parseISO(form.elements.date.min).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}.`;
-  else if (dateVal && dateVal > form.elements.date.max) dateMsg = "Please choose a date within the next month.";
-  else if (dateVal && !CONFIG.hours[parseISO(dateVal).getDay()]) dateMsg = "We're closed that day. Please pick another.";
-  check("date", (v) => v && v >= form.elements.date.min && v <= form.elements.date.max && !!CONFIG.hours[parseISO(v).getDay()], dateMsg);
-  check("time", (v) => !!v);
+  check("street", (v) => v.length >= 4);
+  check("city", (v) => v.length >= 2);
+  check("zip", (v) => /^\d{5}(-\d{4})?$/.test(v), "Please enter a valid ZIP code.");
   return ok;
 }
 
@@ -467,16 +405,16 @@ async function submitOrder(e) {
 
   const data = Object.fromEntries(new FormData(form));
   const lines = cartLines();
-  const prettyDate = parseISO(data.date).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const address = `${data.street.trim()}, ${data.city.trim()} ${data.zip.trim()}`;
   const order = {
     orderNumber: orderNumber(),
     placedAt: new Date().toISOString(),
     customer: { name: data.name.trim(), phone: data.phone.trim(), email: data.email.trim() },
-    pickup: { date: data.date, prettyDate, time: data.time },
+    deliveryAddress: address,
     notes: data.notes.trim(),
     items: lines.map((l) => ({ name: l.name, qty: l.qty, unitPrice: l.price, total: l.total })),
     total: cartTotal(),
-    payment: "Pay at pickup",
+    payment: "Pay on delivery",
   };
 
   const btn = $("#placeOrder");
@@ -487,13 +425,13 @@ async function submitOrder(e) {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `New Phileo order ${order.orderNumber} — pickup ${prettyDate} ${data.time}`,
+          _subject: `New Phileo order ${order.orderNumber} — ${order.customer.name}`,
           _replyto: order.customer.email,
           "Order number": order.orderNumber,
           Name: order.customer.name, Phone: order.customer.phone, Email: order.customer.email,
-          "Pickup": `${prettyDate} at ${data.time}`,
+          "Deliver to": address,
           Items: order.items.map((i) => `${i.qty} × ${i.name} (${money(i.total)})`).join("\n"),
-          Total: money(order.total) + " (pay at pickup)",
+          Total: money(order.total) + " (pay on delivery)",
           Notes: order.notes || "—",
         }),
       });
@@ -520,11 +458,11 @@ async function submitOrder(e) {
 function showConfirmation(o) {
   $("#checkoutForm").hidden = true; $("#confirmView").hidden = false;
   $("#confirmNum").textContent = o.orderNumber;
-  $("#confirmText").textContent = `Thank you, ${o.customer.name.split(" ")[0]}! We're getting your treats ready. Bring your order number when you collect, and you'll pay at pickup.`;
+  $("#confirmText").textContent = `Thank you, ${o.customer.name.split(" ")[0]}! We're getting your treats ready and will text or email you to confirm your delivery day. You'll pay when your order arrives.`;
   $("#confirmDetails").innerHTML = `
-    <div class="row"><span>Pickup</span><strong>${esc(o.pickup.prettyDate)}<br>${esc(o.pickup.time)}</strong></div>
+    <div class="row"><span>Deliver to</span><strong>${esc(o.deliveryAddress)}</strong></div>
     <div class="row"><span>Items</span><strong>${o.items.map((i) => `${i.qty} × ${esc(i.name)}`).join("<br>")}</strong></div>
-    <div class="row"><span>Due at pickup</span><strong>${money(o.total)}</strong></div>`;
+    <div class="row"><span>Due on delivery</span><strong>${money(o.total)}</strong></div>`;
   $(".modal-card").scrollIntoView({ block: "start" });
   modal.scrollTop = 0;
 }
@@ -557,7 +495,6 @@ function init() {
   $("#confirmDone").addEventListener("click", closeCheckout);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeCheckout(); });
   $("#orderForm").addEventListener("submit", submitOrder);
-  $("#orderForm [name=date]").addEventListener("change", fillTimes);
   $("#orderForm").addEventListener("input", (e) => e.target.closest(".field")?.classList.remove("invalid"));
 
   $("#cartItems").addEventListener("click", (e) => {
