@@ -1,27 +1,35 @@
-# Phileo Café website
+# Phileo website
 
-A single-page site for an online bakery: customers order online, Phileo delivers, and customers pay on delivery. Customers don't pick a delivery time; the business confirms the delivery day by text or email. No build step: just HTML, CSS and JavaScript.
+Website for Phileo: cake cups, flavored bread and mini banana bread, baked in weekly batches.
+Designed and built by Andrew Gooden, BSc, MSc Candidate.
 
-## Files
-- `index.html`: page structure and text (story, how-it-works, etc.)
-- `styles.css`: all styling (colours are at the top under `:root`)
-- `app.js`: **menu, prices, delivery area, contact details and order settings** (see `CONFIG` and `PRODUCTS` at the top)
-- `assets/`: logo files (cut out from the original logo), favicon
+Live: https://andrewmgooden.github.io/phileo-cafe/
 
-## Common edits (all in `app.js`)
-- **Prices / menu items:** edit the `PRODUCTS` list. Each item has a name, price, description, category (`cookies`, `bread`, `boxes`) and an optional `badge`.
-- **Real photos:** drop a photo in `assets/photos/` and add `image: "assets/photos/your-photo.jpg"` to that product.
-- **Phone, email, socials, delivery area:** `CONFIG` at the top.
+## How ordering works
+- **Pre-orders open Monday and close Tuesday at 12pm (Jamaica time).** Outside that window the site shows when the next window opens, and checkout is locked. Customers' boxes are saved for when they come back.
+- Customers don't choose a time. The site shows the pickup days for the batch (Thursday to Saturday), and Phileo sends the pickup location when the order is ready.
+- Cake cups have a minimum of 3 (mix and match). The site enforces this.
+- No payment online.
 
-## Receiving orders by email
-Right now the site runs in **demo mode**: customers see a confirmation, but no order is sent anywhere.
+## Where orders go
+Every order is emailed to **phileo.orders@gmail.com** through [FormSubmit](https://formsubmit.co) (free, no account).
 
-To get orders emailed to the café:
-1. Make a free account at https://formspree.io and create a form.
-2. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`).
-3. Paste it into `CONFIG.orderEndpoint` in `app.js`.
+**One-time setup:** the very first order sends an activation email from FormSubmit to phileo.orders@gmail.com. Open it and click **Activate Form**. Until that's done, orders are not delivered by email. Customers see an error with a button to send the order on WhatsApp instead, so nothing is lost.
 
-Each order then arrives by email with the order number, customer details, delivery address, items and total.
+Customers can also send any order on WhatsApp (876-201-8626) with one tap.
+
+## Common edits (all at the top of `app.js`)
+- **Menu, prices, descriptions:** the `PRODUCTS` list. Prices are in JMD.
+- **Real photos:** put a photo in `assets/photos/` and add `image: "assets/photos/your-photo.jpg"` to that product.
+- **Phone, WhatsApp, email:** `CONFIG`.
+- **Pre-order window and pickup days:** `CONFIG.orderWindow` and `CONFIG.pickupDays`.
+- **Allow orders any time** (they go into the next batch): set `CONFIG.enforceOrderWindow` to `false`.
+- **Weekly schedule shown on the site:** the `WEEK` list.
+- **Minimum quantities:** `CONFIG.minimums`.
+
+## Testing the order window
+Add `?now=` to the address to pretend it's a different time (Jamaica time), e.g.
+`http://localhost:5178/?now=2026-12-21T10:00` (a Monday, pre-orders open).
 
 ## Preview locally
 ```
@@ -29,5 +37,5 @@ python -m http.server 5178
 ```
 Then open http://localhost:5178
 
-## Going live
-Upload the whole folder to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages) and point the domain at it.
+## Publishing
+The site is hosted on GitHub Pages from the `main` branch. Any change pushed to `main` goes live in about a minute.
