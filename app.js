@@ -575,7 +575,12 @@ async function submitOrder(e) {
   try {
     if (CONFIG.orderEndpoint) {
       btn.disabled = true; btn.textContent = "Placing order…";
+      // Don't leave customers waiting if the email service is slow: give up
+      // after 15 seconds and offer WhatsApp instead.
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       const res = await fetch(CONFIG.orderEndpoint, {
+        signal: ctrl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
@@ -591,6 +596,7 @@ async function submitOrder(e) {
           Notes: order.notes || "—",
         }),
       });
+      clearTimeout(timer);
       if (!res.ok) throw new Error("Order service returned " + res.status);
       const out = await res.json().catch(() => ({}));
       if (out.success === false || out.success === "false") throw new Error(out.message || "Order service rejected the order");
