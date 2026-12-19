@@ -12,11 +12,15 @@ Live: https://andrewmgooden.github.io/phileo-cafe/
 - No payment online.
 
 ## Where orders go
-Every order is emailed to **phileo.orders@gmail.com** through [FormSubmit](https://formsubmit.co) (free, no account).
+**Right now:** "Send Order on WhatsApp" opens the customer's WhatsApp with the whole order written out, addressed to 876-201-8626. They press send and Phileo gets it.
 
-**One-time setup:** the very first order sends an activation email from FormSubmit to phileo.orders@gmail.com. Open it and click **Activate Form**. Until that's done, orders are not delivered by email. Customers see an error with a button to send the order on WhatsApp instead, so nothing is lost.
+**To also get every order by email** (phileo.orders@gmail.com), connect one of these free services:
+- **Web3Forms (simplest):** go to https://web3forms.com, enter phileo.orders@gmail.com, click *Create Access Key*. The key arrives by email. Paste it into `CONFIG.web3formsKey` in `app.js`.
+- **Formspree:** sign up at https://formspree.io with phileo.orders@gmail.com, create a form, and paste its link into `CONFIG.formspreeUrl`.
 
-Customers can also send any order on WhatsApp (876-201-8626) with one tap.
+Once one is set, the button becomes "Place Order", orders are emailed, and WhatsApp stays as an option. If the email service is slow (over 15 seconds) or fails, the customer is offered WhatsApp instead and keeps their box.
+
+(FormSubmit was tried first but its servers weren't responding, including its activation page, so it was removed.)
 
 ## Common edits (all at the top of `app.js`)
 - **Menu, prices, descriptions:** the `PRODUCTS` list. Prices are in JMD.

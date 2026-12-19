@@ -24,12 +24,17 @@ const CONFIG = {
   minimums: { cakecups: { min: 3, label: "cake cups" } },
 
   // WHERE ORDERS GO --------------------------------------------------------
-  // Every order is emailed to Phileo through FormSubmit (free, no account).
-  // The very first order sends an activation email to this inbox: click
-  // "Activate Form" in it once, and every order after that arrives by email.
-  // Set to "" to send orders through WhatsApp instead.
-  orderEndpoint: "https://formsubmit.co/ajax/phileo.orders@gmail.com",
+  // Fill in ONE of these to have every order emailed to Phileo:
+  //  • web3formsKey: go to https://web3forms.com, enter phileo.orders@gmail.com,
+  //    and paste the Access Key they email you here (looks like
+  //    "a1b2c3d4-1234-5678-9abc-def012345678").
+  //  • formspreeUrl: the form link from https://formspree.io
+  //    (looks like "https://formspree.io/f/abcdwxyz").
+  // While both are empty, "Place Order" sends the order through WhatsApp.
+  web3formsKey: "",
+  formspreeUrl: "",
 };
+const EMAIL_ORDERS = !!(CONFIG.web3formsKey || CONFIG.formspreeUrl);
 
 // The weekly rhythm shown on the "How to Order" section
 const WEEK = [
@@ -494,8 +499,8 @@ function openCheckout() {
   closeDrawer();
   $("#checkoutForm").hidden = false; $("#confirmView").hidden = true;
   renderSummary();
-  $("#placeOrder").textContent = CONFIG.orderEndpoint ? "Place Order" : "Send Order on WhatsApp";
-  $("#altWhatsapp").hidden = !CONFIG.orderEndpoint;
+  $("#placeOrder").textContent = EMAIL_ORDERS ? "Place Order" : "Send Order on WhatsApp";
+  $("#altWhatsapp").hidden = !EMAIL_ORDERS;
   modal.hidden = false; document.body.classList.add("locked");
   requestAnimationFrame(() => modal.classList.add("show"));
   setTimeout(() => $("#orderForm [name=name]").focus(), 120);
@@ -573,28 +578,30 @@ async function submitOrder(e) {
 
   const btn = $("#placeOrder");
   try {
-    if (CONFIG.orderEndpoint) {
+    if (EMAIL_ORDERS) {
       btn.disabled = true; btn.textContent = "Placing order…";
+      const subject = `New Phileo pre-order ${order.orderNumber} — ${order.customer.name} — ${money(order.total)} JMD`;
+      const fields = {
+        "Order number": order.orderNumber,
+        Name: order.customer.name, Phone: order.customer.phone, Email: order.customer.email || "—",
+        Items: order.items.map((i) => `${i.qty} × ${i.name} (${i.category}): ${money(i.total)}`).join("\n"),
+        Total: money(order.total) + " JMD",
+        "Pickup batch": order.batch,
+        Notes: order.notes || "—",
+      };
+      const [url, payload] = CONFIG.web3formsKey
+        ? ["https://api.web3forms.com/submit", { access_key: CONFIG.web3formsKey, subject, from_name: "Phileo Website",
+            ...(order.customer.email ? { replyto: order.customer.email } : {}), ...fields }]
+        : [CONFIG.formspreeUrl, { _subject: subject, ...(order.customer.email ? { _replyto: order.customer.email } : {}), ...fields }];
       // Don't leave customers waiting if the email service is slow: give up
       // after 15 seconds and offer WhatsApp instead.
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 15000);
-      const res = await fetch(CONFIG.orderEndpoint, {
+      const res = await fetch(url, {
         signal: ctrl.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `New Phileo pre-order ${order.orderNumber} — ${order.customer.name} — ${money(order.total)} JMD`,
-          _template: "table",
-          _captcha: "false",
-          ...(order.customer.email ? { _replyto: order.customer.email } : {}),
-          "Order number": order.orderNumber,
-          Name: order.customer.name, Phone: order.customer.phone, Email: order.customer.email || "—",
-          Items: order.items.map((i) => `${i.qty} × ${i.name} (${i.category}): ${money(i.total)}`).join("\n"),
-          Total: money(order.total) + " JMD",
-          "Pickup batch": order.batch,
-          Notes: order.notes || "—",
-        }),
+        body: JSON.stringify(payload),
       });
       clearTimeout(timer);
       if (!res.ok) throw new Error("Order service returned " + res.status);
@@ -615,7 +622,7 @@ async function submitOrder(e) {
     errBox.innerHTML = `Sorry, we couldn't send your order just now. Please <a href="${waLink(msg)}" target="_blank" rel="noopener">send it on WhatsApp</a> instead, or call ${esc(CONFIG.phone)}.`;
     errBox.hidden = false;
   } finally {
-    btn.disabled = false; btn.textContent = CONFIG.orderEndpoint ? "Place Order" : "Send Order on WhatsApp";
+    btn.disabled = false; btn.textContent = EMAIL_ORDERS ? "Place Order" : "Send Order on WhatsApp";
   }
 }
 
