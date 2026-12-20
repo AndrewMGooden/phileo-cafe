@@ -52,6 +52,31 @@ const WEEK = [
 // image = optional photo path, e.g. "assets/photos/cinnamon-roll.jpg" (replaces the drawing)
 // group = links items to a minimum-quantity rule in CONFIG.minimums
 const PRODUCTS = [
+  { id: "ck-stuffed-choc", cat: "cookies", name: "Stuffed Chocolate", price: 400, unit: "cookie",
+    desc: "A thick chocolate chunk cookie with a melty chocolate centre.", illus: "ck-stuffed-choc", tint: "#F6EADF", badge: "Stuffed" },
+  { id: "ck-salted-caramel", cat: "cookies", name: "Salted Caramel", price: 400, unit: "cookie",
+    desc: "Buttery and chewy, swirled with caramel and finished with sea salt.", illus: "ck-salted-caramel", tint: "#F8ECDD" },
+  { id: "ck-stuffed-cheesecake", cat: "cookies", name: "Stuffed Cheesecake", price: 450, unit: "cookie",
+    desc: "Golden cookie dough wrapped around a creamy cheesecake filling.", illus: "ck-stuffed-cheesecake", tint: "#FBF1E3", badge: "Stuffed" },
+  { id: "ck-snickerdoodle", cat: "cookies", name: "Snickerdoodle", price: 350, unit: "cookie",
+    desc: "Soft cinnamon cookie rolled in cinnamon sugar.", illus: "ck-snickerdoodle", tint: "#FBF3E8" },
+  { id: "ck-stuffed-pb", cat: "cookies", name: "Stuffed Peanut Butter", price: 400, unit: "cookie",
+    desc: "Peanut butter cookie with a rich peanut butter centre.", illus: "ck-stuffed-pb", tint: "#F7ECDF", badge: "Stuffed" },
+  { id: "ck-banana-choco", cat: "cookies", name: "Banana Bread Choco", price: 500, unit: "cookie",
+    desc: "All the flavour of our banana bread, in a chocolate chip cookie.", illus: "ck-banana-choco", tint: "#FBF0E1" },
+  { id: "ck-red-velvet", cat: "cookies", name: "Red Velvet", price: 500, unit: "cookie",
+    desc: "Soft red velvet crinkle cookie dusted with powdered sugar.", illus: "ck-red-velvet", tint: "#F8E3E5" },
+  { id: "ck-rv-cheesecake", cat: "cookies", name: "Red Velvet Cheesecake", price: 600, unit: "cookie",
+    desc: "Red velvet cookie loaded with white chocolate and a cheesecake centre.", illus: "ck-rv-cheesecake", tint: "#FBE8EC", badge: "Stuffed" },
+  { id: "ck-double-choc", cat: "cookies", name: "Double Chocolate", price: 400, unit: "cookie",
+    desc: "Rich cocoa cookie packed with chocolate chunks.", illus: "ck-double-choc", tint: "#F3E6E2" },
+  { id: "ck-marsh-oreo", cat: "cookies", name: "Marshmallow Oreo", price: 400, unit: "cookie",
+    desc: "Gooey marshmallows and Oreo pieces in a chewy cookie.", illus: "ck-marsh-oreo", tint: "#F4EEEA" },
+  { id: "ck-oreo", cat: "cookies", name: "Oreo", price: 350, unit: "cookie",
+    desc: "Cookies-and-cream cookie studded with Oreo chunks.", illus: "ck-oreo", tint: "#F2EEEC" },
+  { id: "ck-choc-chip", cat: "cookies", name: "Choco Chip", price: 350, unit: "cookie",
+    desc: "The classic: crisp edges, soft centre, lots of chocolate chips.", illus: "ck-choc-chip", tint: "#F6EADF" },
+
   { id: "cc-cheesecake", cat: "cakecups", group: "cakecups", name: "Cheesecake", price: 500, unit: "cup",
     desc: "Creamy cheesecake layered with buttery crumb and sweet berry sauce.",
     illus: "cup-cheesecake", tint: "#FBE8EC", badge: "Min. 3" },
@@ -237,7 +262,76 @@ function loafSVG({ chips = false, nuts = false, coconut = false, caramel = false
   </svg>`;
 }
 
+// Top-down cookie with optional toppings / fillings
+function cookieSVG(o) {
+  const { base, edge, light, seed = 7 } = o;
+  const r = rng(seed), id = `ck${gid++}`;
+  const outline = blob(100, 100, 82, 0.1, 14, r);
+  let under = "", bits = "";
+  // baked cracks
+  for (let i = 0; i < (o.crackCount || 7); i++) {
+    const a = r() * Math.PI * 2, d = 18 + r() * 48, l = 10 + r() * 18;
+    const x = 100 + Math.cos(a) * d, y = 100 + Math.sin(a) * d;
+    bits += `<path d="M${x.toFixed(1)},${y.toFixed(1)} q${((r() - .5) * 14).toFixed(1)},${((r() - .5) * 14).toFixed(1)} ${(Math.cos(a + 1.4) * l).toFixed(1)},${(Math.sin(a + 1.4) * l).toFixed(1)}" stroke="${o.crackColor || light}" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".6"/>`;
+  }
+  // powdered-sugar crinkle (red velvet)
+  if (o.crinkle) for (let i = 0; i < 9; i++) {
+    const a = r() * Math.PI * 2, d = r() * 55;
+    bits += `<path d="${blob(100 + Math.cos(a) * d, 100 + Math.sin(a) * d, 10 + r() * 10, .7, 7, r)}" fill="#FFF8F4" opacity=".92"/>`;
+  }
+  // stuffed / gooey centre peeking through a split
+  if (o.center) {
+    bits += `<path d="${blob(102, 98, 26, .5, 9, r)}" fill="${o.center}"/>`;
+    bits += `<path d="${blob(98, 94, 12, .6, 7, r)}" fill="${o.centerHi || "#fff"}" opacity=".35"/>`;
+  }
+  // peanut-butter fork marks
+  if (o.fork) for (const ang of [35, -55]) for (let k = -2; k <= 2; k++)
+    bits += `<path d="M${100 + k * 14},40 L${100 + k * 14},160" stroke="${edge}" stroke-width="3.4" opacity=".35" transform="rotate(${ang} 100 100)" clip-path="url(#${id}c)"/>`;
+  (o.chips || []).forEach(({ color, count, size, hi, shape }) => {
+    for (let i = 0; i < count; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 62;
+      const cx = 100 + Math.cos(a) * d, cy = 100 + Math.sin(a) * d, s = size * (0.75 + r() * 0.5);
+      if (shape === "rect") bits += `<rect x="${(cx - s).toFixed(1)}" y="${(cy - s * .8).toFixed(1)}" width="${(s * 2).toFixed(1)}" height="${(s * 1.6).toFixed(1)}" rx="${(s * .5).toFixed(1)}" fill="${color}" transform="rotate(${(r() * 90).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+      else bits += `<path d="${blob(cx, cy, s, 0.45, 6, r)}" fill="${color}"/>`;
+      if (hi) bits += `<ellipse cx="${(cx - s * .3).toFixed(1)}" cy="${(cy - s * .35).toFixed(1)}" rx="${(s * .35).toFixed(1)}" ry="${(s * .18).toFixed(1)}" fill="${hi}" opacity=".7"/>`;
+    }
+  });
+  // caramel drizzle
+  if (o.drizzle) bits += `<path d="M30,70 C55,55 60,95 85,78 C110,60 112,108 138,88 C160,72 165,112 175,100 M40,120 C62,104 75,140 100,122 C122,106 135,146 162,128" stroke="${o.drizzle}" stroke-width="6" fill="none" stroke-linecap="round" clip-path="url(#${id}c)"/><path d="M30,70 C55,55 60,95 85,78 C110,60 112,108 138,88" stroke="#F7C98A" stroke-width="2" fill="none" opacity=".7" clip-path="url(#${id}c)"/>`;
+  // flaky salt / cinnamon sugar
+  if (o.salt) for (let i = 0; i < 16; i++) {
+    const a = r() * Math.PI * 2, d = r() * 60, x = 100 + Math.cos(a) * d, y = 100 + Math.sin(a) * d;
+    bits += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(3 + r() * 3).toFixed(1)}" height="${(3 + r() * 2.5).toFixed(1)}" rx=".8" fill="#fff" opacity=".95" transform="rotate(${(r() * 90).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  }
+  if (o.sugar) for (let i = 0; i < 70; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 74;
+    bits += `<circle cx="${(100 + Math.cos(a) * d).toFixed(1)}" cy="${(100 + Math.sin(a) * d).toFixed(1)}" r="${(0.8 + r() * 1.3).toFixed(1)}" fill="${i % 3 ? "#8A4F25" : "#FFF3DC"}" opacity=".75"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <defs><radialGradient id="${id}" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${edge}"/></radialGradient>
+    <clipPath id="${id}c"><path d="${outline}"/></clipPath></defs>
+    <path d="${outline}" fill="${edge}" transform="translate(0 6)" opacity=".5"/>
+    <path d="${outline}" fill="url(#${id})"/>
+    ${under}${bits}
+  </svg>`;
+}
+const GOLD = { base: "#C98F55", edge: "#9A6236", light: "#E6B57E" };
+const CHIP = { color: "#3B2418", hi: "#6E4A35" };
+
 const ILLUSTRATIONS = {
+  "ck-stuffed-choc": () => cookieSVG({ ...GOLD, seed: 21, center: "#3B2418", centerHi: "#8A5A3C", chips: [{ ...CHIP, count: 9, size: 8 }] }),
+  "ck-salted-caramel": () => cookieSVG({ base: "#C48A4E", edge: "#93602F", light: "#E2AE74", seed: 44, drizzle: "#B8702A", salt: true, chips: [{ color: "#D9963F", count: 5, size: 6 }] }),
+  "ck-stuffed-cheesecake": () => cookieSVG({ base: "#D2A064", edge: "#A06F3C", light: "#ECC58F", seed: 31, center: "#FFF4E2", centerHi: "#FFFFFF", chips: [{ ...CHIP, count: 5, size: 6 }] }),
+  "ck-snickerdoodle": () => cookieSVG({ base: "#DDB57A", edge: "#B08550", light: "#F3D7A6", seed: 12, sugar: true, crackCount: 10, crackColor: "#B8874F" }),
+  "ck-stuffed-pb": () => cookieSVG({ base: "#D49A55", edge: "#A56C31", light: "#EDBF7F", seed: 57, fork: true, center: "#B8732F", centerHi: "#F0B56A", chips: [{ color: "#F4DDB0", count: 8, size: 5, shape: "rect" }] }),
+  "ck-banana-choco": () => cookieSVG({ base: "#C08A52", edge: "#8E5E31", light: "#DDAE77", seed: 63, chips: [{ ...CHIP, count: 10, size: 6.5 }, { color: "#F3DA8B", count: 4, size: 7 }] }),
+  "ck-red-velvet": () => cookieSVG({ base: "#B0293A", edge: "#7E1626", light: "#D04A5A", seed: 77, crinkle: true, crackColor: "#E0707E" }),
+  "ck-rv-cheesecake": () => cookieSVG({ base: "#AE2A3A", edge: "#7A1525", light: "#CC4656", seed: 81, center: "#FFF4E8", centerHi: "#FFFFFF", crackColor: "#D86A78", chips: [{ color: "#FFF8EE", count: 7, size: 6, shape: "rect" }] }),
+  "ck-double-choc": () => cookieSVG({ base: "#5E3A27", edge: "#3D2418", light: "#7E513A", seed: 9, crackColor: "#8C624A", chips: [{ color: "#2A160D", count: 10, size: 7, hi: "#5A3A2A" }] }),
+  "ck-marsh-oreo": () => cookieSVG({ ...GOLD, seed: 91, chips: [{ color: "#1E1514", count: 6, size: 7.5, shape: "rect" }, { color: "#FFFDF8", count: 8, size: 6, shape: "rect" }, { ...CHIP, count: 4, size: 5 }] }),
+  "ck-oreo": () => cookieSVG({ base: "#C99860", edge: "#986838", light: "#E6BC86", seed: 103, chips: [{ color: "#1E1514", count: 11, size: 7, shape: "rect" }, { color: "#FFF8EE", count: 5, size: 4 }] }),
+  "ck-choc-chip": () => cookieSVG({ ...GOLD, seed: 117, chips: [{ ...CHIP, count: 12, size: 6.5 }] }),
+
   "cup-cheesecake": () => cakeCupSVG({ seed: 4, cream: "#FFF6EC", topping: "strawberry",
     layers: [{ c: "#C8955A", h: 18, dots: "#8E5E30" }, { c: "#FFF1DE", h: 26 }, { c: "#D2384C", h: 12 }, { c: "#FFF1DE", h: 24 }, { c: "#E05A6B", h: 10 }] }),
   "cup-chocolate": () => cakeCupSVG({ seed: 9, cream: "#9A6A4C", topping: "shavings",
@@ -353,7 +447,7 @@ function bindInfo() {
 /* =========================================================
    Menu
    ========================================================= */
-const CAT_LABEL = { cakecups: "Cake Cup", flavored: "Flavored Bread", banana: "Mini Banana Bread" };
+const CAT_LABEL = { cookies: "Cookie", cakecups: "Cake Cup", flavored: "Flavored Bread", banana: "Mini Banana Bread" };
 function renderMenu() {
   $("#productGrid").innerHTML = PRODUCTS.map((p) => `
     <article class="card reveal" data-cat="${p.cat}" style="--tint:${p.tint || "#FDF3F5"}">
