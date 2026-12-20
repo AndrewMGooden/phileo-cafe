@@ -3,7 +3,8 @@
 Website for Phileo: cake cups, flavored bread and mini banana bread, baked in weekly batches.
 Designed and built by Andrew Gooden, BSc, MSc Candidate.
 
-Live: https://andrewmgooden.github.io/phileo-cafe/
+Live: **https://phileo.netlify.app** (the link to share)
+Also at: https://andrewmgooden.github.io/phileo-cafe/ (GitHub Pages)
 
 ## How ordering works
 - **Pre-orders open Monday and close Tuesday at 12pm (Jamaica time).** Outside that window the site shows when the next window opens, and checkout is locked. Customers' boxes are saved for when they come back.
@@ -38,4 +39,6 @@ python -m http.server 5178
 Then open http://localhost:5178
 
 ## Publishing
-The site is hosted on GitHub Pages from the `main` branch. Any change pushed to `main` goes live in about a minute.
+Any change pushed to the `main` branch goes live in about a minute on both:
+- **Netlify** (https://phileo.netlify.app), the project "phileo" in the Netlify team "Testing", deploying from this repo
+- **GitHub Pages** (https://andrewmgooden.github.io/phileo-cafe/)
