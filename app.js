@@ -42,7 +42,7 @@ const WEEK = [
   { day: 1, name: "Mon", items: ["Pre-orders open"] },
   { day: 2, name: "Tue", items: ["Pre-orders close 12pm", "Baking (evening)"] },
   { day: 3, name: "Wed", items: ["Baking (evening)"] },
-  { day: 4, name: "Thu", items: ["Pickups"] },
+  { day: 4, name: "Thu", items: ["Baking (evening)", "Pickups"] },
   { day: 5, name: "Fri", items: ["Baking (evening)", "Pickups"] },
   { day: 6, name: "Sat", items: ["Pickups"] },
 ];
