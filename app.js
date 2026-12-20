@@ -13,7 +13,7 @@ const CONFIG = {
 
   // Weekly pre-order window, in Jamaica time.
   // 0 = Sunday, 1 = Monday … 6 = Saturday
-  orderWindow: { openDay: 1, closeDay: 2, closeHour: 12 },   // Mon 12am → Tue 12pm
+  orderWindow: { openDay: 0, closeDay: 2, closeHour: 12 },   // Sun 12am → Tue 12pm
   pickupDays: { from: 4, to: 6 },                            // Thu → Sat
 
   // true  = checkout is only possible while pre-orders are open.
@@ -38,13 +38,13 @@ const EMAIL_ORDERS = !!(CONFIG.web3formsKey || CONFIG.formspreeUrl);
 
 // The weekly rhythm shown on the "How to Order" section
 const WEEK = [
+  { day: 0, name: "Sun", items: ["Pre-orders open"] },
   { day: 1, name: "Mon", items: ["Pre-orders open"] },
   { day: 2, name: "Tue", items: ["Pre-orders close 12pm", "Baking (evening)"] },
   { day: 3, name: "Wed", items: ["Baking (evening)"] },
   { day: 4, name: "Thu", items: ["Pickups"] },
   { day: 5, name: "Fri", items: ["Baking (evening)", "Pickups"] },
   { day: 6, name: "Sat", items: ["Pickups"] },
-  { day: 0, name: "Sun", items: ["Rest day"] },
 ];
 
 // Prices are in Jamaican dollars.
@@ -416,7 +416,7 @@ function renderStatus() {
   $$("[data-batch]").forEach((el) => {
     el.textContent = s.open || !CONFIG.enforceOrderWindow
       ? `This batch is ready for pickup ${pickups}.`
-      : `Next batch: order ${fmtDate(s.nextOpen)} – ${fmtDate(addDays(s.nextOpen, 1), { weekday: "long" })} 12pm, pickup ${pickups}.`;
+      : `Next batch: order ${fmtDate(s.nextOpen)} – ${fmtDate(addDays(s.nextOpen, (CONFIG.orderWindow.closeDay - CONFIG.orderWindow.openDay + 7) % 7), { weekday: "long" })} ${CONFIG.orderWindow.closeHour % 12 || 12}${CONFIG.orderWindow.closeHour < 12 ? "am" : "pm"}, pickup ${pickups}.`;
   });
   renderCartFooter();
   return s;

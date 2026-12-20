@@ -7,7 +7,7 @@ Live: **https://phileo.netlify.app** (the link to share)
 Also at: https://andrewmgooden.github.io/phileo-cafe/ (GitHub Pages)
 
 ## How ordering works
-- **Pre-orders open Monday and close Tuesday at 12pm (Jamaica time).** Outside that window the site shows when the next window opens, and checkout is locked. Customers' boxes are saved for when they come back.
+- **Pre-orders open Sunday and close Tuesday at 12pm (Jamaica time).** Outside that window the site shows when the next window opens, and checkout is locked. Customers' boxes are saved for when they come back.
 - Customers don't choose a time. The site shows the pickup days for the batch (Thursday to Saturday), and Phileo sends the pickup location when the order is ready.
 - Cake cups have a minimum of 3 (mix and match). The site enforces this.
 - No payment online.
